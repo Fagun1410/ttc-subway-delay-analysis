@@ -1,0 +1,45 @@
+TTC Subway Delay Analysis — Insights and Recommendations
+Data: Toronto Open Data, Jan 2025 – Oct 2026
+50,682 records; 17,296 real delays; 131,842 total delay minutes
+
+KEY PERFORMANCE INDICATORS (KPIs)
+- Total delay minutes: 131,842
+- Delay count: 17,296
+- Median delay: 5 minutes (typical delay)
+- Average delay: 7.62 minutes (pulled up by extreme delays)
+
+INSIGHTS AND RECOMMENDED ACTIONS
+
+1. Insight: Bloor-Yonge has the highest delay minutes (5,815) and the
+   most delays (940), followed by Kipling (4,898) and Kennedy (4,371).
+   Recommendation: Prioritize Bloor-Yonge for reliability review. It is
+   the busiest interchange.
+
+2. Insight: Delays occur most often at rush hour — 8 a.m. (1,123 delays)
+   and 5 p.m. (1,125 delays).
+   Recommendation: Extra Staff and standby capacity can be added at rush hour.
+
+3. Insight: Median delay is 5 minutes but average is 7.62 minutes, so a
+   small number of extreme delays pulls the average up. The January 2026
+   spike (12,376 minutes) is an extreme-event effect: 8 records on
+   25-26 Jan alone contribute 4,749 minutes.
+   Recommendation: Track the median for normal performance
+   extreme events should be reviewed separately, so one bad weekend does not hide the
+   real trend.
+
+4. Insight: Data cleaning changed the headline result. Raw data split
+   Bloor-Yonge into two names (BLOOR STATION on Line 1, YONGE BD STATION
+   on Line 2), hiding the true top station. In total, 488 station-name
+   spellings were standardized to 83 clean names against a reference
+   station list, with segment records kept separate so no station was
+   overcredited. Weekday labels were also derived from the date after
+   finding 23 mislabelled records.
+   Recommendation: Standardize names and codes at data entry, with a
+   reference list and validation checks. 
+
+METHOD NOTE
+Python prepares the data (cleaning, standardization, reconciliation);
+Power BI calculates totals, counts, averages and medians for the
+dashboard. Cleaning workflow is written as re-runnable scripts with an
+auditable fixes file, so new monthly data can be processed without
+manual rework.
